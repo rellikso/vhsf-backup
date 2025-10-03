@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["resources/assets/scripts/*"]
+    }
+  },
+  "exclude": ["node_modules", "public"]
+}

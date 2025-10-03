@@ -1,0 +1,33 @@
+#!/bin/bash
+
+#exit
+
+HOME=$(dirname $(dirname $(realpath "$0")))
+LOG=$HOME/storage/logs/crons
+#HOME=/home/sf/web/midnight.com/public_html
+#LOG='./crons'
+
+startArtisan () {
+  #echo "ps aux | grep \"$1\" |grep -v \"grep\" >/dev/null"
+  if ps aux | grep "$1" |grep -v "grep" >/dev/null
+  then
+    dt=$(date '+%d/%m/%Y %H:%M:%S');
+    echo "$dt - $1 is running" >> $LOG/$1.log
+  else
+    #echo "$1 stopped"
+    /bin/php $HOME/artisan $1 >> $LOG/$1.log 2>&1
+  fi
+}
+
+startBash () {
+  if ps aux | grep "$1" |grep -v "grep" >/dev/null
+  then
+    dt=$(date '+%d/%m/%Y %H:%M:%S');
+    echo "$dt - $1 is running" >> $LOG/$1.log
+  else
+    #echo "$1 stopped"
+    /bin/bash $HOME/sh/$1 >> $LOG/$1.log 2>&1
+  fi
+}
+
+#echo Conf Done

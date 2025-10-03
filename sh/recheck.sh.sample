@@ -1,0 +1,38 @@
+#!/bin/bash
+START=`date +%s%3N`
+
+path=`readlink -f ${BASH_SOURCE:-$0}`
+
+dir_path=`dirname $path`/../
+replacement=""
+cd $dir_path
+
+mysql_result=(`php artisan command:get_active_sources sites`)
+mysql_shorts_result=(`php artisan command:get_active_sources shorts_sites`)
+
+for (( i=0; i<${#mysql_result[@]}; i++ ))
+do
+    ps auxw | grep "php artisan command:grab ${mysql_result[$i]}" | grep -v grep > /dev/null
+
+    if [ $? != 0 ]
+    then
+        cd $dir_path
+        nohup /usr/bin/php artisan command:grab ${mysql_result[$i]} 1>> ${dir_path}storage/logs/${mysql_result[$i]/https:\/\//$replacement}.log 2>&1 &
+    fi
+done
+
+for (( j=0; j<${#mysql_shorts_result[@]}; j++ ))
+do
+    ps auxw | grep "php artisan command:grab_shorts ${mysql_shorts_result[$j]}" | grep -v grep > /dev/null
+
+    if [ $? != 0 ]
+    then
+        cd $dir_path
+        nohup /usr/bin/php artisan command:grab_shorts ${mysql_shorts_result[$j]} 1>> ${dir_path}storage/logs/${mysql_shorts_result[$j]/https:\/\//$replacement}.log 2>&1 &
+    fi
+done
+
+END=`date +%s%3N`
+((DIFF=END-START))
+#printf "PID %d %d.%03d sec\n" $$ $((DIFF/1000)) $((DIFF%1000))
+#echo Done

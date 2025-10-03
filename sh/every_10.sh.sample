@@ -1,0 +1,20 @@
+#!/bin/bash
+
+#exit
+
+DIR=$(dirname $(realpath "$0"))
+source ${DIR}/config.sh
+
+#*/10 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fill_aggregate_tables >> /home/sf/web/midnight.com/public_html/storage/logs/fill_aggregate_tables.log 2>&1
+#*/10 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:delete_broken_videos >> /home/sf/web/midnight.com/public_html/storage/logs/delete_broken_videos.log 2>&1
+#*/10 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fill_videos_likes_percent >> /home/sf/web/midnight.com/public_html/storage/logs/fill_videos_likes_percent.log 2>&1
+
+#/bin/php $HOME/artisan command:fill_aggregate_tables >> $LOG/fill_aggregate_tables.log 2>&1
+##/bin/php $HOME/artisan command:delete_broken_videos >> $LOG/delete_broken_videos.log 2>&1
+#/bin/php $HOME/artisan command:fill_videos_likes_percent >> $LOG/fill_videos_likes_percent.log 2>&1
+##/bin/php $HOME/artisan command:search_queries_counts >> $LOG/search_queries_counts.log 2>&1
+
+startArtisan 'command:fill_aggregate_tables'
+##startArtisan 'command:fill_aggregate_tables'
+#startArtisan 'command:fill_aggregate_tables'
+##startArtisan 'command:fill_aggregate_tables'

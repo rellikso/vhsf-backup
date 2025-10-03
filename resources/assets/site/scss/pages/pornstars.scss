@@ -1,0 +1,150 @@
+.pornstars {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1440px;
+  padding: 32px 48px 64px;
+
+  @media (max-width: 1023px) {
+    padding: 24px 16px 96px;
+  }
+
+  &__top {
+    @media (min-width: 1024px) {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  &__title {
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 400;
+    color: var(--color-white);
+  }
+
+  &__results {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--color-grey-8);
+  }
+
+  &__select-name {
+    line-height: 20px;
+    color: var(--color-white);
+  }
+
+  &__select-wrapper {
+    width: 170px;
+
+    @media (max-width: 1023px) {
+      display: none;
+    }
+  }
+
+  &__mobile-top {
+    margin-top: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      background: transparent;
+    }
+
+    @media (min-width: 1024px) {
+      display: none;
+    }
+  }
+
+  &__mobile-options {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__mobile-option {
+    padding: 8px 12px;
+    background-color: transparent;
+    border: 1px solid var(--color-white-darken15);
+    border-radius: 4px;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--color-white);
+    flex-shrink: 0;
+    cursor: pointer;
+
+    @media (hover: hover) and (pointer: fine) {
+      transition: background-color .3s;
+
+      &:hover {
+        background-color: var(--color-white-darken15);
+        transition: background-color .3s;
+      }
+    }
+
+    @media (hover: none),
+    (pointer: coarse) {
+      &:active {
+        background-color: var(--color-white-darken15);
+      }
+    }
+
+    &--selected {
+      background-color: var(--color-white-darken15);
+      border-color: transparent;
+    }
+  }
+
+  &__middle {
+    margin-top: 32px;
+    display: grid;
+    grid-template: auto / repeat(5, 1fr);
+    grid-auto-rows: auto;
+    column-gap: 16px;
+    row-gap: 32px;
+
+    @media (max-width: 1023px) {
+      grid-template: auto / repeat(3, 1fr);
+    }
+
+    @media (max-width: 550px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 360px) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  &__banner {
+    width: 100%;
+    max-width: 300px;
+    height: 250px;
+    background-position: center center;
+    grid-column: 4 / 6;
+    grid-row: 1 / 2;
+    align-self: center;
+
+    @media (max-width: 1023px) {
+      grid-column: 1 / 3;
+      grid-row: 2 / 3;
+    }
+
+    @media (max-width: 360px) {
+      grid-column: 1 / 2;
+      grid-row: 4 / 5;
+    }
+  }
+
+  &__bottom {
+    margin-top: 48px;
+
+    &-banner {
+      margin-top: 24px;
+    }
+  }
+}

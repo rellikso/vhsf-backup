@@ -1,0 +1,122 @@
+.reel-container-template {
+  position: relative;
+}
+
+.reel-template {
+  width: 100%;
+  max-width: 232px;
+
+  &:not(&--flexible) {
+    @media (max-width: 1023px) {
+      width: 204px;
+    }
+  }
+
+  &:hover .reel-template__show-menu {
+    display: flex;
+  }
+
+  &__preview {
+    position: relative;
+    height: 412px;
+    width: 100%;
+    max-width: 232px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--color-black);
+
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    &--flexible {
+      height: 100%;
+      padding-bottom: 194%;
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+    }
+
+
+    &:not(&--flexible) {
+      max-width: none;
+      width: 232px;
+
+      @media (max-width: 1023px) {
+        height: 362px;
+        width: 204px;
+      }
+    }
+  }
+
+  &__top-container {
+    display: block;
+  }
+
+  &__middle-container {
+    margin-top: 8px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  &__title {
+    width: 93%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  &__show-menu {
+    width: 7%;
+    height: 20px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  &__bottom-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    column-gap: 15px;
+    row-gap: 4px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--color-grey-8);
+  }
+
+  &__description {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  &__author {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    color: var(--color-white);
+  }
+}

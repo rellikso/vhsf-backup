@@ -1,0 +1,16 @@
+#!/bin/bash
+
+path=`readlink -f ${BASH_SOURCE:-$0}`
+
+dir_path=`dirname $path`/../
+cd $dir_path && /usr/bin/php artisan command:gstats 2>&1 &
+sleep 10
+cd $dir_path && /usr/bin/php artisan command:gstats 2>&1 &
+sleep 10
+cd $dir_path && /usr/bin/php artisan command:gstats 2>&1 &
+sleep 10
+cd $dir_path && /usr/bin/php artisan command:gstats 2>&1 &
+sleep 10
+cd $dir_path && /usr/bin/php artisan command:gstats 2>&1 &
+sleep 10
+cd $dir_path && /usr/bin/php artisan command:gstats 2>&1 &

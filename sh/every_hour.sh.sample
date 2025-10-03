@@ -1,0 +1,20 @@
+#!/bin/sh
+
+DIR=$(dirname $(realpath "$0"))
+#echo source ${DIR}/config.sh
+source ${DIR}/config.sh
+
+#startBash gstats.sh
+#startArtisan 'command:approve_video'
+
+#0 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fillvidsquants >> /home/sf/web/midnight.com/public_html/storage/logs/fillvidsquants.log 2>&1
+#0 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fill_users_video_data >> /home/sf/web/midnight.com/public_html/storage/logs/fill_users_video_data.log 2>&1
+
+#/bin/php $HOME/artisan command:fillvidsquants >> $LOG/fillvidsquants.log 2>&1
+#/bin/php $HOME/artisan command:fill_users_video_data >> $LOG/fill_users_video_data.log 2>&1
+
+##/bin/php $HOME/artisan command:search_queries_counts >> $LOG/search_queries_counts.log 2>&1
+
+startArtisan 'command:fillvidsquants'
+startArtisan 'command:fill_users_video_data'
+startArtisan 'command:search_queries_counts'

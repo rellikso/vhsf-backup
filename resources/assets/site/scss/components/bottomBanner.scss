@@ -1,0 +1,23 @@
+.bottom-banner {
+  overflow: hidden;
+  margin-top: 24px;
+  width: 100%;
+
+  &__link {
+    display: block;
+    height: 76px;
+
+    div {
+      background-color: var(--color-black);
+      background-position: 50% 50%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      display: block;
+      overflow: hidden;
+      width: 100%;
+      max-width: 770px;
+      height: 100%;
+      margin: 0 auto;
+    }
+  }
+}

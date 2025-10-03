@@ -1,0 +1,86 @@
+.reels-pagination-button {
+  position: absolute;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+
+  &:disabled {
+    display: none;
+  }
+
+  img {
+    position: absolute;
+    top: 134px;
+  }
+
+  &--small-next,
+  &--big-next {
+    background: linear-gradient(90deg, rgba(12, 13, 22, 0) 0%, #0c0d16 100%);
+    right: 0;
+
+    img {
+      right: 50px;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 118px;
+      left: 0;
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      background-color: var(--color-grey-4);
+    }
+  }
+
+  &--small-prev,
+  &--big-prev {
+    background: linear-gradient(90deg, #0c0d16 0%, rgba(12, 13, 22, 0) 100%);
+    left: 0;
+
+    img {
+      transform: rotate(180deg);
+      left: 50px;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 118px;
+      right: 0;
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      background-color: var(--color-grey-4);
+    }
+  }
+
+  &--big-next,
+  &--big-prev {
+    img {
+      top: 212px;
+    }
+
+    &::before {
+      top: 196px;
+    }
+
+    @media (max-width: 1023px) {
+      img {
+        top: 172px;
+      }
+
+      &::before {
+        top: 156px;
+      }
+    }
+  }
+
+  @media (max-width: 1023px) {
+    display: none;
+  }
+}

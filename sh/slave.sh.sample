@@ -1,0 +1,25 @@
+#!/bin/bash
+
+#exit
+
+DIR=$(dirname $(realpath "$0"))
+source ${DIR}/config.sh
+EXT=".alm"
+
+STAT=`mysql -h 10.10.10.2 -u sfAdmin -psfTaras321 -e "SHOW REPLICA STATUS\G"|grep Slave_SQL_Running_State`
+
+#echo "${STAT#*:}"
+
+if [[ $STAT =~ 'Slave has read all relay log' ]]
+then
+  #echo Slave OK
+  if [ -f $LOG$EXT ]; then
+    rm $LOG$EXT
+  fi
+else
+  if [ -f $LOG$EXT ]; then
+    echo "`date` - Slave Gopa"
+  else
+    echo "`date`" >> $LOG$EXT
+  fi
+fi

@@ -1,0 +1,11 @@
+#!/bin/bash
+
+#every_3min
+
+DIR=$(dirname $(realpath "$0"))
+#echo source ${DIR}/config.sh
+source ${DIR}/config.sh
+
+#startBash gstats.sh
+#startArtisan 'command:approve_video'
+

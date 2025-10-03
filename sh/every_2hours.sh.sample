@@ -1,0 +1,14 @@
+#!/bin/bash
+
+#exit
+
+DIR=$(dirname $(realpath "$0"))
+#echo source ${DIR}/config.sh
+source ${DIR}/config.sh
+
+#0 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:check_vtts >> /home/sf/web/midnight.com/public_html/storage/logs/check_vtts.log 2>&1
+
+#/bin/php $HOME/artisan command:check_vtts >> $LOG/check_vtts.log 2>&1
+
+#startArtisan 'help'
+startArtisan 'command:check_vtts_cron'

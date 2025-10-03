@@ -1,0 +1,375 @@
+/* @tailwind base; */
+@tailwind components;
+@tailwind utilities;
+
+.account_content {
+  overflow: hidden;
+}
+
+.settings__upload-avatar {
+  position: relative;
+}
+
+.input-file {
+  visibility: hidden;
+  height: 50px;
+}
+
+.settings__upload-label {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--color-grey-4, #262836);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  color: #FFFFFF;
+  visibility: visible;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: none;
+}
+
+.user-info__dropdown-wrapper:hover .dropdown {
+  display: block;
+}
+
+.user-info__link {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+@media (max-width: 550px) {
+  /* .authenticated {
+    padding: 0 16px;
+  } */
+
+  .user-info {
+    justify-content: center;
+    flex-direction: column;
+    margin-bottom: 69px;
+  }
+
+  .user-info__user {
+    flex-direction: column;
+    row-gap: 16px;
+  }
+}
+
+.settings__link:hover {
+  color: #ffffff;
+}
+
+.customInput::placeholder,
+.edit-video__input-tags::placeholder {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 640px) {
+  .videosTitle {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.profile-tab--active {
+  border-bottom-color: #5EF2E3;
+}
+
+.videos-list__video {
+  transition: all .3s;
+}
+
+.videos-list__video:hover {
+  transition: all .3s;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 671px) {
+  /* .edit-video__wrapper {
+    margin-top: 48px !important;
+  } */
+
+  .edit-video__preview-wrapper {
+    width: 100%;
+  }
+
+  .edit-video__preview {
+    width: 100% !important;
+    /* height: auto; */
+    height: 360px;
+  }
+
+  .edit-video__save {
+    width: 100% !important;
+  }
+
+  .edit-video__buttons {
+    padding: 0 8px !important;
+  }
+
+  .edit-video {
+    padding-top: 0;
+    padding-bottom: 32px !important;
+  }
+
+  .edit-video__input-field {
+    width: 100% !important;
+  }
+
+  .settings {
+    padding-top: 32px;
+    padding-bottom: 112px;
+  }
+
+  .settings__title {
+    margin-bottom: 40px !important;
+  }
+
+  .settings__label {
+    margin-top: 16px !important;
+  }
+
+  .get-verified {
+    padding-top: 48px;
+    padding-bottom: 112px;
+  }
+}
+
+@media (min-width: 672px) {
+  .profile-mobile-header {
+    display: none;
+  }
+}
+
+.edit-video__preview--active {
+  border: 2px solid #5EF2E3;
+}
+
+.videos-list__hidden:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.edit-video__additional-previews::-webkit-scrollbar {
+  height: 3px;
+}
+
+.edit-video__additional-previews::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.edit-video__additional-previews::-webkit-scrollbar-thumb {
+  background-color: var(--color-white-darken20, rgba(255, 255, 255, 0.2));
+  border-radius: 1.5px;
+}
+
+.edit-video__additional-preview--active {
+  border: 2px solid #c4bfd0 !important;
+  border-radius: 4px !important;
+  width: 64px !important;
+  height: 40px !important;
+}
+
+.profile-tab,
+.user-info__button-list,
+.profile-custom-button,
+.get-verified__upload .get-verified__upload-button,
+.videos-list__hidden,
+.videos-list__control-button,
+.videos-list__submit,
+.edit-video__modal-cancel,
+.confirm-delete__cancel,
+.settings__upload-label,
+.settings__upload-banner .settings__upload-button,
+.settings__delete-account,
+.settings__preferences,
+.edit-video__input-field .edit-video__fake-button,
+.edit-video__add-section,
+.settings__delete-account,
+.edit-video__save,
+.reset-password__save {
+  transition: all .3s;
+}
+
+@media (min-width: 1024px) {
+  .profile-pagination-container {
+    padding-bottom: 6px;
+  }
+
+  .profile-pagination-container::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .profile-pagination-container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .profile-pagination-container::-webkit-scrollbar-thumb {
+    background-color: var(--color-white-darken20, rgba(255, 255, 255, 0.2));
+    border-radius: 3px;
+  }
+
+  .user-info__button-list:hover,
+  .profile-tab:hover {
+    color: #5ef2e3;
+    transition: all .3s;
+  }
+
+  .profile-custom-button:hover,
+  .edit-video__save:hover,
+  .reset-password__save:hover {
+    background-color: var(--color-light-blue-dark, #4BC2B6);
+    transition: all .3s;
+  }
+
+  .get-verified__upload,
+  .settings__upload-banner,
+  .edit-video__input-field {
+    transition: all .3s;
+  }
+
+  .get-verified__upload:hover,
+  .settings__upload-banner:hover,
+  .edit-video__input-field:hover {
+    border-color: var(--color-pink, #d946b0) !important;
+    transition: all .3s;
+  }
+
+  .get-verified__upload:hover .get-verified__upload-button,
+  .videos-list__hidden:not([disabled]):hover,
+  .videos-list__control-button:hover,
+  .videos-list__submit:hover,
+  .edit-video__modal-cancel:hover,
+  .confirm-delete__cancel:hover,
+  .settings__upload-label:hover,
+  .settings__upload-banner:hover .settings__upload-button,
+  .settings__delete-account:hover,
+  .settings__preferences:hover,
+  .edit-video__input-field:hover .edit-video__fake-button,
+  .edit-video__add-section:hover,
+  .settings__delete-account:hover {
+    background-color: var(--color-grey-9, #2F313F);
+    transition: all .3s;
+  }
+}
+
+@media (max-width: 550px) {
+  .user-info__img-wrapper {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .account {
+    padding-bottom: 88px;
+  }
+
+  .account_content {
+    padding-bottom: 0px;
+  }
+
+  .get-verified {
+    padding-bottom: 117px;
+  }
+
+  .settings {
+    padding-bottom: 117px;
+  }
+
+  .videos-list__out-wrapper {
+    scrollbar-width: none;
+  }
+
+  .videos-list__out-wrapper::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+
+  .user-info__button-list:active,
+  .profile-tab:active {
+    color: #5ef2e3;
+    transition: all .3s;
+  }
+
+  .profile-custom-button:active,
+  .edit-video__save:active,
+  .reset-password__save:active {
+    background-color: var(--color-light-blue-dark, #4BC2B6);
+    transition: all .3s;
+  }
+
+  .get-verified__upload:active,
+  .settings__upload-banner:active,
+  .edit-video__input-field:active {
+    border-color: var(--color-pink, #d946b0) !important;
+    transition: all .3s;
+  }
+
+  .get-verified__upload:active .get-verified__upload-button,
+  .videos-list__hidden:not([disabled]):active,
+  .videos-list__control-button:active,
+  .videos-list__submit:active,
+  .edit-video__modal-cancel:active,
+  .confirm-delete__cancel:active,
+  .settings__upload-label:active,
+  .settings__upload-banner:active .settings__upload-button,
+  .settings__delete-account:active,
+  .settings__preferences:active,
+  .edit-video__input-field:active .edit-video__fake-button,
+  .edit-video__add-section:active,
+  .settings__delete-account:active {
+    background-color: var(--color-grey-9, #2F313F);
+    transition: all .3s;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-form-guest {
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .profile-tab {
+    width: 33.33%;
+  }
+
+  .profile-tab--subscriptions {
+    width: 50%;
+  }
+}
+
+.show-hide-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  transition: all .5s;
+  height: 100%;
+  overflow: hidden;
+}
+
+.show-hide-button img {
+  transition: all .5s;
+}
+
+.show-hide-button--open img {
+  transition: all .5s;
+  transform: rotate(180deg);
+}
+
+.show-hide-button--hide {
+  display: none;
+}

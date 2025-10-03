@@ -1,0 +1,19 @@
+#!/bin/bash
+
+#exit
+
+DIR=$(dirname $(realpath "$0"))
+source ${DIR}/config.sh
+
+#* * * * * /bin/bash /home/sf/web/midnight.com/public_html/sh/recheck.sh >> /home/sf/web/midnight.com/public_html/storage/logs/cron.log 2>&1
+#* * * * * /bin/bash /home/sf/web/midnight.com/public_html/sh/gstats.sh >> /home/sf/web/midnight.com/public_html/storage/logs/cron.log 2>&1
+#* * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:approve_video >> /home/sf/web/midnight.com/public_html/storage/logs/approve_video.log 2>&1
+
+#/bin/bash $HOME/sh/recheck.sh >> $LOG/cron.log 2>&1
+#/bin/bash $HOME/sh/gstats.sh >> $LOG/cron.log 2>&1
+#/bin/php $HOME/artisan command:approve_video >> $LOG/approve_video.log 2>&1
+
+startBash slave.sh
+startBash recheck.sh
+startBash gstats.sh
+startArtisan 'command:approve_video'

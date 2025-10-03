@@ -1,0 +1,4 @@
+*
+!.gitignore
+!*.sample
+!2024-07-02.crontab

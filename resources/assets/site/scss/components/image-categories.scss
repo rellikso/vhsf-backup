@@ -1,0 +1,60 @@
+.image-categories {
+  display: grid;
+  grid-auto-rows: auto;
+
+  a {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 100%;
+      object-fit: cover;
+    }
+
+    span {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      display: block;
+      width: calc(100% - 16px);
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 20px;
+      word-break: break-all;
+      color: var(--color-white);
+      z-index: 101;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+      span,
+      p {
+        transition: color .3s;
+      }
+
+      &:hover {
+
+        span,
+        p {
+          color: var(--color-light-blue);
+          transition: color .3s;
+        }
+      }
+    }
+
+    @media (hover: none),
+    (pointer: coarse) {
+      &:active {
+
+        span,
+        p {
+          color: var(--color-light-blue);
+        }
+      }
+    }
+  }
+}

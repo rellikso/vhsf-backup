@@ -1,0 +1,13 @@
+#!/bin/bash
+
+#exit
+
+DIR=$(dirname $(realpath "$0"))
+#echo source ${DIR}/config.sh
+source ${DIR}/config.sh
+
+#*/15 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fill_reels_likes_percent >> /home/sf/web/midnight.com/public_html/storage/logs/fill_reels_likes_percent.log 2>&1
+
+/bin/php $HOME/artisan command:fill_reels_likes_percent >> $LOG/fill_reels_likes_percent.log 2>&1
+
+startArtisan 'command:fill_reels_likes_percent'

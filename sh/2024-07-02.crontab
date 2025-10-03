@@ -1,0 +1,45 @@
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+#* * * * * /bin/bash /home/sf/web/mars.sfdevserver.com/public_html/sh/recheck.sh >> /home/sf/web/mars.sfdevserver.com/public_html/storage/logs/cron.log 2>&1
+#* * * * * /bin/bash /home/sf/web/mars.sfdevserver.com/public_html/sh/gstats.sh >> /home/sf/web/mars.sfdevserver.com/public_html/storage/logs/cron.log 2>&1
+#0 * * * * /bin/php /home/sf/web/mars.sfdevserver.com/public_html/artisan command:fillvidsquants >> /home/sf/web/mars.sfdevserver.com/public_html/storage/logs/fillvidsquants.log 2>&1
+#*/10 * * * * /bin/php /home/sf/web/mars.sfdevserver.com/public_html/artisan command:fill_aggregate_tables >> /home/sf/web/mars.sfdevserver.com/public_html/storage/logs/fill_aggregate_tables.log 2>&1
+#*/10 * * * * /bin/php /home/sf/web/mars.sfdevserver.com/public_html/artisan command:delete_broken_videos >> /home/sf/web/mars.sfdevserver.com/public_html/storage/logs/delete_broken_videos.log 2>&1
+
+* * * * * /bin/sh /home/sf/web/midnight.com/public_html/sh/every_min.sh >> /home/sf/web/midnight.com/public_html/storage/logs/every_min.log 2>&1
+*/10 * * * * /bin/sh /home/sf/web/midnight.com/public_html/sh/every_10.sh >> /home/sf/web/midnight.com/public_html/storage/logs/every_10.log 2>&1
+*/15 * * * * /bin/sh /home/sf/web/midnight.com/public_html/sh/every_15.sh >> /home/sf/web/midnight.com/public_html/storage/logs/every_15.log 2>&1
+0 * * * * /bin/sh /home/sf/web/midnight.com/public_html/sh/every_hour.sh >> /home/sf/web/midnight.com/public_html/storage/logs/every_hour.log 2>&1
+#0 */2 * * * /bin/sh /home/sf/web/midnight.com/public_html/sh/every_2hours.sh >> /home/sf/web/midnight.com/public_html/storage/logs/every_2hours.log 2>&1
+
+#* * * * * /bin/bash /home/sf/web/midnight.com/public_html/sh/recheck.sh >> /home/sf/web/midnight.com/public_html/storage/logs/cron.log 2>&1
+#* * * * * /bin/bash /home/sf/web/midnight.com/public_html/sh/gstats.sh >> /home/sf/web/midnight.com/public_html/storage/logs/cron.log 2>&1
+#0 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fillvidsquants >> /home/sf/web/midnight.com/public_html/storage/logs/fillvidsquants.log 2>&1
+#*/10 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fill_aggregate_tables >> /home/sf/web/midnight.com/public_html/storage/logs/fill_aggregate_tables.log 2>&1
+#*/10 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:delete_broken_videos >> /home/sf/web/midnight.com/public_html/storage/logs/delete_broken_videos.log 2>&1
+#* * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:approve_video >> /home/sf/web/midnight.com/public_html/storage/logs/approve_video.log 2>&1
+#0 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fill_users_video_data >> /home/sf/web/midnight.com/public_html/storage/logs/fill_users_video_data.log 2>&1
+#0 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:check_vtts >> /home/sf/web/midnight.com/public_html/storage/logs/check_vtts.log 2>&1
+#*/10 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fill_videos_likes_percent >> /home/sf/web/midnight.com/public_html/storage/logs/fill_videos_likes_percent.log 2>&1
+#*/15 * * * * /bin/php /home/sf/web/midnight.com/public_html/artisan command:fill_reels_likes_percent >> /home/sf/web/midnight.com/public_html/storage/logs/fill_reels_likes_percent.log 2>&1

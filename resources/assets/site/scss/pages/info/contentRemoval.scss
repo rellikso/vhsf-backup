@@ -1,0 +1,15 @@
+.content-removal {
+  &__textarea-wrapper {
+    margin-top: 16px;
+  }
+
+  &__url-wrapper {
+    margin-top: 16px;
+  }
+
+  &__inputs-wrapper {
+    &--radio {
+      margin-top: 16px;
+    }
+  }
+}
